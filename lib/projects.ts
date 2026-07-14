@@ -1122,7 +1122,7 @@ export const majorProjects: ProjectData[] = [
     image: "/photos/51a.jpg",
     secondImage: "/photos/51b.jpg",
     year: "2023",
-    client: "Local Government"
+    client: "Local Government",
     location: "District TBD",
     duration: "6 months (Ashad 2080 – Kartik 2080)",
     scope: "Reservoir structural design, inlet/outlet design, and distribution network sizing.",
