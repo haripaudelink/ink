@@ -1,0 +1,121 @@
+import Link from "next/link";
+import Header from "../../components/Header";
+
+const projects = [
+  {
+    title: "Shankhamul Office Plaza",
+    category: "Civil Works",
+    image: "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80",
+    location: "Lalitpur",
+  },
+  {
+    title: "Bhaktapur River Training",
+    category: "River Management",
+    image: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=80",
+    location: "Bhaktapur",
+  },
+  {
+    title: "Kathmandu Green Bridge",
+    category: "Infrastructure",
+    image: "https://images.unsplash.com/photo-1509391159175-0bfa35b91c51?auto=format&fit=crop&w=1200&q=80",
+    location: "Kathmandu",
+  },
+  {
+    title: "Urban Water Supply Upgrade",
+    category: "Water Resources",
+    image: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1200&q=80",
+    location: "Pokhara",
+  },
+  {
+    title: "Sankhu Residential Complex",
+    category: "Residential",
+    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
+    location: "Sankhu",
+  },
+  {
+    title: "Solar Lift Irrigation Pilot",
+    category: "Renewable Energy",
+    image: "https://images.unsplash.com/photo-1509391159175-0bfa35b91c51?auto=format&fit=crop&w=1200&q=80",
+    location: "Myagdi",
+  },
+  {
+    title: "Dudhkoshi Dam Feasibility",
+    category: "Irrigation",
+    image: "https://images.unsplash.com/photo-1531171673193-61aa3f5b2e5e?auto=format&fit=crop&w=1200&q=80",
+    location: "Sindhupalchowk",
+  },
+  {
+    title: "Environmental Impact Study",
+    category: "Environmental",
+    image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80",
+    location: "Chitwan",
+  },
+  {
+    title: "Ring Road Water Network",
+    category: "Water Resources",
+    image: "https://images.unsplash.com/photo-1482342672682-3a7bbda1abe6?auto=format&fit=crop&w=1200&q=80",
+    location: "Kathmandu",
+  },
+  {
+    title: "Terai Road Rehabilitation",
+    category: "Roads",
+    image: "https://images.unsplash.com/photo-1509395234826-5c5f37272a10?auto=format&fit=crop&w=1200&q=80",
+    location: "Terai",
+  },
+  {
+    title: "GIS Mapping for Agriculture",
+    category: "GIS",
+    image: "https://images.unsplash.com/photo-1519888982274-37b5db6cb7c8?auto=format&fit=crop&w=1200&q=80",
+    location: "Lalitpur",
+  },
+  {
+    title: "Urban Drainage Improvement",
+    category: "Infrastructure",
+    image: "https://images.unsplash.com/photo-1505097488896-71d29101e74c?auto=format&fit=crop&w=1200&q=80",
+    location: "Biratnagar",
+  },
+];
+
+export default function AllProjectsPage() {
+  return (
+    <main className="bg-white text-slate-950">
+      <Header />
+
+      <section className="bg-gradient-to-br from-sky-50 to-blue-50 py-16">
+        <div className="mx-auto max-w-7xl px-6 text-center">
+          <h1 className="text-5xl font-bold text-sky-900 mb-4">All Projects</h1>
+          <p className="text-xl text-slate-700 max-w-3xl mx-auto">
+            A full portfolio of 12 project showcases with images and details, ready for your edits.
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-24">
+        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          {projects.map((project) => (
+            <article key={project.title} className="group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl transition hover:-translate-y-1 hover:shadow-2xl">
+              <div className="h-64 overflow-hidden bg-slate-100">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-7">
+                <span className="inline-flex rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-sky-700">
+                  {project.category}
+                </span>
+                <h2 className="mt-5 text-2xl font-semibold text-slate-900">{project.title}</h2>
+                <p className="mt-3 text-slate-600">{project.location}</p>
+                <div className="mt-8 flex items-center justify-between">
+                  <span className="text-sm font-semibold text-slate-900">Project details</span>
+                  <span className="text-slate-500">→</span>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}

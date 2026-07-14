@@ -1,0 +1,198 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+const clients = [
+  {
+    name: "Federal Water Management Resource Center, Kulekhani",
+    src: "https://via.placeholder.com/240x160?text=Kabelli+Hydropower",
+    logo: "/photos/fwmrc.png",
+    url: "https://fwmrc.gov.np/",
+  },
+  {
+    name: "Department of Water Resources and Irrigation",
+    src: "https://via.placeholder.com/240x160?text=POWERCHINA",
+    logo: "/photos/fwmrc.png",
+    url: "https://dwri.gov.np/",
+  },
+  {
+    name: "Ministry of Energy, Water Resources and Irrigation",
+    src: "https://via.placeholder.com/240x160?text=MoUD",
+    logo: "/photos/fwmrc.png",
+    url: "https://moewri.gov.np/",
+  },
+  {
+    name: "Terai Madhesh Prosperity Program, MoFAGA",
+    src: "https://via.placeholder.com/240x160?text=NWEDC",
+    logo: "/photos/fwmrc.png",
+    url: "https://tmpp.mofaga.gov.np",
+  },
+  {
+    name: "UNDP Nepal – Renewable Energy for Rural Livelihood",
+    src: "https://via.placeholder.com/240x160?text=MoFE",
+    logo: "/photos/undp.png",
+    url: "https://www.undp.org/nepal/projects/rerl",
+  },
+  {
+    name: "President Chure-Terai Madhesh Conservation Development Board",
+    src: "https://via.placeholder.com/240x160?text=ADB",
+    logo: "/photos/fwmrc.png",
+    url: "https://www.chureboard.gov.np/",
+  },
+  {
+    name: "Alternative Energy Promotion Centre",
+    src: "https://via.placeholder.com/240x160?text=World+Bank",
+    logo: "/photos/fwmrc.png",
+    url: "www.aepc.gov.np",
+  },
+  {
+    name: "National Botanical Garden, Godawari",
+    src: "www.nbg.gov.np",
+    logo: "/photos/fwmrc.png",
+    url: "https://www.nbg.gov.np/",
+  },
+  {
+    name: "Chanda Mohana Irrigation Management Office, Koshi Province",
+    src: "www.nbg.gov.np",
+    logo: "/photos/fwmrc.png",
+    url: "https://cmimo.koshi.gov.np/",
+  },
+  {
+    name: "Asian Development Bank",
+    src: "www.nbg.gov.np",
+    logo: "/photos/ADB.png",
+    url: "https://www.adb.org/",
+  },
+  
+];
+
+export default function ClientCarousel() {
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const [index, setIndex] = useState(0);
+  const autoplayMs = 1750; // autoplay interval in ms (1.75 seconds per slide)
+  const autoplayRef = useRef<number | null>(null);
+  const pausedRef = useRef(false);
+
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+
+    const getNearestIndex = () => {
+      const cards = Array.from(el.querySelectorAll("[data-card]")) as HTMLElement[];
+      if (!cards.length) return 0;
+      let nearestIndex = 0;
+      let minDistance = Infinity;
+      cards.forEach((card, i) => {
+        const distance = Math.abs(el.scrollLeft - card.offsetLeft);
+        if (distance < minDistance) {
+          minDistance = distance;
+          nearestIndex = i;
+        }
+      });
+      return nearestIndex;
+    };
+
+    const onScroll = () => {
+      setIndex(getNearestIndex());
+    };
+
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => el.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    startAutoplay();
+    return stopAutoplay;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clients.length]);
+
+  function startAutoplay() {
+    stopAutoplay();
+    autoplayRef.current = window.setInterval(() => {
+      if (pausedRef.current) return;
+      setIndex((prev) => {
+        const next = (prev + 1) % clients.length;
+        scrollTo(next);
+        return next;
+      });
+    }, autoplayMs) as unknown as number;
+  }
+
+  function stopAutoplay() {
+    if (autoplayRef.current) {
+      window.clearInterval(autoplayRef.current);
+      autoplayRef.current = null;
+    }
+  }
+
+  const scrollTo = (i: number) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const card = el.querySelectorAll("[data-card]")[i] as HTMLElement | undefined;
+    if (card) {
+      const paddingLeft = parseInt(getComputedStyle(el).paddingLeft, 10) || 0;
+      el.scrollTo({ left: Math.max(card.offsetLeft - paddingLeft, 0), behavior: "smooth" });
+      setIndex(i);
+    }
+  };
+
+  const prev = () => scrollTo(Math.max(index - 1, 0));
+  const next = () => scrollTo(Math.min(index + 1, clients.length - 1));
+
+  return (
+    <div className="mx-auto max-w-6xl">
+      <div className="relative">
+        <button
+          onClick={prev}
+          className="absolute left-0 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow-lg backdrop-blur md:block hidden"
+          aria-label="Previous"
+        >
+          ←
+        </button>
+        <div
+          ref={scrollerRef}
+          onMouseEnter={() => { pausedRef.current = true; }}
+          onMouseLeave={() => { pausedRef.current = false; }}
+          className="no-scrollbar mx-4 flex gap-6 overflow-x-auto scroll-smooth px-2 py-6 snap-x snap-mandatory"
+        >
+          {clients.map((c, i) => (
+            <div
+              key={c.name}
+              data-card
+              className="snap-start min-w-[220px] max-w-[260px] flex-shrink-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-md"
+            >
+              <a href={c.url ?? '#'} target="_blank" rel="noopener noreferrer" className="block">
+                <div className="h-40 w-full flex items-center justify-center overflow-hidden rounded-xl bg-slate-50">
+                  <img
+                    src={c.logo ?? c.src}
+                    alt={c.name}
+                    className="max-h-full max-w-full object-contain p-4"
+                  />
+                </div>
+                <div className="mt-3 text-sm font-semibold text-slate-700 text-center">{c.name}</div>
+              </a>
+            </div>
+          ))}
+        </div>
+        <button
+          onClick={next}
+          className="absolute right-0 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow-lg backdrop-blur md:block hidden"
+          aria-label="Next"
+        >
+          →
+        </button>
+      </div>
+
+      <div className="mt-4 flex items-center justify-center gap-2">
+        {clients.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => scrollTo(i)}
+            className={`h-2 w-8 rounded-full transition-all ${i === index ? "bg-sky-600" : "bg-slate-300"}`}
+            aria-label={`Go to slide ${i + 1}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,135 @@
+{
+  "companyName": "INK Consult Pvt. Ltd.",
+  "companyTagline": "Engineering Consultancy",
+  "hero": {
+    "eyebrow": "Consulting Solution",
+    "title": "Transforming Challenges Into Sustainable Solutions",
+    "description": "A trusted engineering consulting firm delivering innovative solutions in water resources, infrastructure, environmental studies, and capacity building. We combine technical excellence with local expertise to build a more resilient future.",
+    "primaryCta": "Start Your Project",
+    "secondaryCta": "View Our Work"
+  },
+  "navLinks": [
+    {
+      "href": "#top",
+      "label": "Home"
+    },
+    {
+      "href": "#about",
+      "label": "About"
+    },
+    {
+      "href": "#services",
+      "label": "Services"
+    },
+    {
+      "href": "#projects",
+      "label": "Projects"
+    },
+    {
+      "href": "#contact",
+      "label": "Contact"
+    }
+  ],
+  "services": [
+    {
+      "title": "Consulting Services",
+      "description": "Comprehensive consulting support across irrigation, water supply, roads, environment, GIS, and construction supervision with strong quality assurance and ongoing client support.",
+      "icon": "💼",
+      "tag": "Consulting",
+      "highlights": [
+        "Feasibility Studies",
+        "Detailed Project Reports (DPR)",
+        "Environmental Assessment"
+      ]
+    },
+    {
+      "title": "Training and Skill Development",
+      "description": "Capacity-building programs and professional training designed for engineers, teams, and communities to improve technical capabilities and project delivery.",
+      "icon": "📘",
+      "tag": "Training",
+      "highlights": [
+        "Technical Workshops & Certifications",
+        "Customized Corporate Training",
+        "Safety and Compliance Training"
+      ]
+    },
+    {
+      "title": "Research and Innovation",
+      "description": "Research-led solutions that combine data, field evidence, and modelling to create robust, locally appropriate, and future-ready engineering outcomes.",
+      "icon": "🔬",
+      "tag": "Research",
+      "highlights": [
+        "River training and flood protection design",
+        "Hydrological and hydraulic analysis",
+        "Pumping and irrigation system design"
+      ]
+    }
+  ],
+  "heroStats": [
+    {
+      "value": "17+",
+      "label": "Years Experience"
+    },
+    {
+      "value": "100+",
+      "label": "Projects Completed"
+    },
+    {
+      "value": "98%",
+      "label": "Client\nSatisfaction"
+    },
+    {
+      "value": "15+",
+      "label": "Expert Team"
+    }
+  ],
+  "team": [
+    {
+      "name": "Er. Hari Prasad Paudel",
+      "role": "Managing Director | MSc. Water Resources",
+      "image": "/photos/hari sir.jpeg"
+    },
+    {
+      "name": "Er. Sabin Pahari",
+      "role": "Engineering Program Manager",
+      "image": "/photos/sabin.jpg"
+    },
+    {
+      "name": "Er. Pukar Subedi",
+      "role": "Bid Manager | Civil Engineer",
+      "image": "https://images.unsplash.com/photo-1500722110805-a3fb3006b3a4?w=600&auto=format&fit=crop"
+    },
+    {
+      "name": "Er. Nirjal Dhaubanjar",
+      "role": "Civil Engineer",
+      "image": "/photos/Nirjal.png"
+    },
+    {
+      "name": "Er. Chitra Sharma",
+      "role": "GIS Specialist | Civil Engineer",
+      "image": "/photos/chitra.jpeg"
+    },
+    {
+      "name": "Er. Prabesh Sah",
+      "role": "Civil Engineer",
+      "image": "/photos/prabesh.jpeg"
+    },
+    {
+      "name": "Er. Bhuwan Subedi",
+      "role": "Surveyor/Engineer",
+      "image": "/photos/Bhuwan.jpeg"
+    }
+  ],
+  "contact": {
+    "address": "Shankhamul, Lalitpur, Nepal",
+    "email": "info@inkconsult.com.np",
+    "phones": [
+      "+977-9702614971",
+      "+977-9702614972"
+    ],
+    "workingHours": "Sunday - Friday: 10:00 AM - 5:00 PM",
+    "facebookUrl": "https://www.facebook.com/inkconsult",
+    "linkedinUrl": "https://www.linkedin.com/company/ink-consult/",
+    "mapQuery": "INK+Consult+Nepal"
+  }
+}
