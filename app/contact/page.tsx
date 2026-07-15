@@ -202,13 +202,22 @@ export default function Contact() {
           <div className="mx-auto w-full rounded-2xl overflow-hidden shadow-lg h-[520px] bg-slate-200">
             <iframe
               title="INK Consult Nepal location"
-              src={`https://maps.google.com/maps?q=${siteContent.contact.mapQuery}&ll=27.6738,85.3169&z=17&output=embed`}
+              src="https://www.google.com/maps?q=INK+CONSULT+PVT+LTD,+Lalitpur+Nepal&z=17&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
+          </div>
+          <div className="mt-4 text-sm text-slate-600 space-y-2">
+            <p className="font-semibold text-slate-900">INK CONSULT PVT LTD</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=INK+CONSULT+PVT+LTD,+Lalitpur+Nepal" target="_blank" rel="noreferrer" className="text-sky-600 hover:text-sky-800 block">
+              Open location in Google Maps
+            </a>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=27.6844867,85.3293966" target="_blank" rel="noreferrer" className="text-sky-600 hover:text-sky-800 block">
+              Get directions
+            </a>
           </div>
         </div>
       </section>
