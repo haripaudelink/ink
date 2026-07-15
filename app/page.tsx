@@ -425,26 +425,6 @@ function ContactSection({ formData, setFormData, handleSubmit }: ContactSectionP
             <ContactInfoCard icon="🕐" title="Working Hours">
               <p className="text-slate-600">Sunday - Friday: 10:00 AM - 5:00 PM</p>
             </ContactInfoCard>
-            <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-lg">
-              <iframe
-                title="INK Consult Nepal location"
-                src="https://www.google.com/maps?q=INK+CONSULT+PVT+LTD,+Lalitpur+Nepal&z=17&output=embed"
-                width="100%"
-                height="320"
-                style={{ border: 0 }}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-            <div className="text-sm text-slate-600 space-y-2">
-              <p className="font-semibold text-slate-900">INK CONSULT PVT LTD</p>
-              <a href="https://www.google.com/maps/search/?api=1&query=INK+CONSULT+PVT+LTD,+Lalitpur+Nepal" target="_blank" rel="noreferrer" className="text-sky-600 hover:text-sky-800 block">
-                Open location in Google Maps
-              </a>
-              <a href="https://www.google.com/maps/dir/?api=1&destination=27.6844867,85.3293966" target="_blank" rel="noreferrer" className="text-sky-600 hover:text-sky-800 block">
-                Get directions
-              </a>
-            </div>
           </div>
 
           <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl shadow-xl">
@@ -517,6 +497,17 @@ function ContactSection({ formData, setFormData, handleSubmit }: ContactSectionP
               </button>
             </div>
           </form>
+        </div>
+        <div className="mt-12 rounded-3xl overflow-hidden border border-slate-200 shadow-lg">
+          <iframe
+            title="INK Consult Nepal location"
+            src="https://www.google.com/maps?q=INK+CONSULT+PVT+LTD,+Lalitpur+Nepal&z=17&output=embed"
+            width="100%"
+            height="420"
+            style={{ border: 0 }}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
       </div>
     </section>
