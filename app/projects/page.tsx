@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Header from "../components/Header";
+import SiteImage from "../components/SiteImage";
 import { majorProjects, allProjects } from "@/lib/projects-json";
 
 export default function Projects() {
@@ -18,7 +19,7 @@ export default function Projects() {
       setCurrentIndex((prev) => (prev + 1) % majorProjects.length);
     }, 3000);
     return () => window.clearInterval(autoplay);
-  }, [majorProjects.length]);
+  }, []);
 
   const categories = ["All", "Water Resources", "Irrigation", "Civil Works", "River Management"];
 
@@ -34,13 +35,15 @@ export default function Projects() {
     setCurrentIndex((prev) => (prev - 1 + majorProjects.length) % majorProjects.length);
   };
 
+  // Only the visible slide and its neighbours load a photo.
+  const isNearCurrent = (index: number) => {
+    const distance = Math.abs(index - currentIndex);
+    return Math.min(distance, majorProjects.length - distance) <= 1;
+  };
+
   const filteredProjects = filter === "All" 
     ? allProjects 
     : allProjects.filter(p => p.category === filter);
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [filter]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProjects.length / pageSize));
   const paginatedProjects = filteredProjects.slice((currentPage - 1) * pageSize, currentPage * pageSize);
@@ -73,7 +76,7 @@ export default function Projects() {
             <Link key={project.id} href={`/projects/${project.slug}`} className="group">
               <div className="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all">
                 <div className="h-40 overflow-hidden">
-                  <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <SiteImage sizes="(min-width: 1024px) 230px, (min-width: 640px) 50vw, 100vw" src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div className="p-4">
                   <h3 className="text-sm font-semibold text-slate-900 line-clamp-2">{project.title}</h3>
@@ -102,12 +105,15 @@ export default function Projects() {
                   return (
                   <Link href={`/projects/${project.slug}`} key={index} className={`absolute inset-0 transition-opacity duration-500 ${index === currentIndex ? 'opacity-100 pointer-events-auto z-20' : 'opacity-0 pointer-events-none'}`}>
                     {/* Background Image */}
-                    <div
-                      className="absolute inset-0 bg-cover bg-center"
-                      style={{
-                        backgroundImage: `url('${project.image}')`,
-                      }}
-                    >
+                    <div className="absolute inset-0">
+                      {isNearCurrent(index) && (
+                        <SiteImage
+                          src={project.image}
+                          alt=""
+                          sizes="(min-width: 1152px) 1104px, 100vw"
+                          className="absolute inset-0 h-full w-full object-cover"
+                        />
+                      )}
                       {/* Overlay */}
                       <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/60 to-transparent"></div>
                     </div>
@@ -185,6 +191,7 @@ export default function Projects() {
                 key={cat}
                 onClick={() => {
                   setFilter(cat);
+                  setCurrentPage(1);
                 }}
                 className={`px-4 py-2 rounded-full font-semibold transition-all ${
                   filter === cat
@@ -205,7 +212,7 @@ export default function Projects() {
             <Link href={`/projects/${project.slug}`} key={index} className="group">
               <div className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all transform hover:scale-105 group">
                 <div className="relative overflow-hidden h-48">
-                  <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+                  <SiteImage sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
                     <span className="text-white text-sm font-semibold">{project.year}</span>
                   </div>

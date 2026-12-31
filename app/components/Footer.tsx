@@ -1,3 +1,5 @@
+import SiteImage from "./SiteImage";
+
 export default function Footer() {
   return (
     <footer className="bg-slate-950 text-slate-300">
@@ -5,7 +7,7 @@ export default function Footer() {
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
           <div>
             <div className="flex items-center gap-3">
-              <img src="/ink-new-logo.jpeg" alt="INK Consult logo" className="h-14 w-14 object-contain" />
+              <SiteImage sizes="56px" src="/ink-new-logo.jpeg" alt="INK Consult logo" className="h-14 w-14 object-contain" />
               <div>
                 <p className="text-lg font-semibold text-white">INK Consult Pvt. Ltd.</p>
                 <p className="text-sm text-cyan-300">Engineering Consultancy for Sustainable Development</p>

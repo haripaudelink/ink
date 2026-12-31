@@ -1,5 +1,6 @@
 "use client";
 
+import SiteImage from "./SiteImage";
 import { useEffect, useRef, useState } from "react";
 
 type TeamMember = {
@@ -91,7 +92,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
         {/* Left Member (Smaller) */}
         <div className="hidden lg:flex flex-col items-center opacity-60 hover:opacity-100 transition-opacity cursor-pointer" onClick={goToPrev}>
           <div className="relative w-32 h-40 rounded-xl overflow-hidden shadow-lg">
-            <img
+            <SiteImage sizes="128px"
               src={prevMember.image}
               alt={prevMember.name}
               className="w-full h-full object-cover"
@@ -107,7 +108,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
         {/* Center Member (Large - Featured) */}
         <div className="flex flex-col items-center">
           <div className="relative w-56 h-72 md:w-64 md:h-80 rounded-2xl overflow-hidden shadow-2xl transform hover:scale-105 transition-transform">
-            <img
+            <SiteImage sizes="256px"
               src={currentMember.image}
               alt={currentMember.name}
               className="w-full h-full object-cover"
@@ -123,7 +124,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
         {/* Right Member (Smaller) */}
         <div className="hidden lg:flex flex-col items-center opacity-60 hover:opacity-100 transition-opacity cursor-pointer" onClick={goToNext}>
           <div className="relative w-32 h-40 rounded-xl overflow-hidden shadow-lg">
-            <img
+            <SiteImage sizes="128px"
               src={nextMember.image}
               alt={nextMember.name}
               className="w-full h-full object-cover"

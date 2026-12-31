@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 type ProjectData = {
@@ -69,6 +69,30 @@ function slugify(value: string) {
     .replace(/(^-|-$)/g, "");
 }
 
+type ApiResult = { data?: unknown; version: string | null; published?: boolean };
+
+async function callApi(url: string, body?: unknown): Promise<ApiResult> {
+  const response = await fetch(
+    url,
+    body === undefined
+      ? { cache: "no-store" }
+      : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) },
+  );
+  const result = await response.json().catch(() => null);
+  if (!response.ok || !result) throw new Error(result?.error ?? "The server did not respond correctly.");
+  return result;
+}
+
+const errorMessage = (error: unknown, fallback: string) =>
+  error instanceof Error && error.message ? error.message : fallback;
+
+const sortProjectsByDate = (a: ProjectData, b: ProjectData) => {
+  const yearA = Number(a.year) || 0;
+  const yearB = Number(b.year) || 0;
+  if (yearA !== yearB) return yearB - yearA;
+  return Number(b.id) - Number(a.id);
+};
+
 export default function ContentEditorPage() {
   const [content, setContent] = useState<ContentData>(defaultContent);
   const [projects, setProjects] = useState<ProjectData[]>([]);
@@ -76,71 +100,69 @@ export default function ContentEditorPage() {
   const [status, setStatus] = useState("Loading admin data...");
   const [projectStatus, setProjectStatus] = useState("");
 
+  const [contentVersion, setContentVersion] = useState<string | null>(null);
+  const [projectsVersion, setProjectsVersion] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [saving, setSaving] = useState(false);
+
   useEffect(() => {
     const load = async () => {
       try {
-        const [contentRes, projectsRes] = await Promise.all([
-          fetch("/api/content"),
-          fetch("/api/projects"),
+        const [contentFile, projectsFile] = await Promise.all([
+          callApi("/api/content"),
+          callApi("/api/projects"),
         ]);
-
-        if (contentRes.ok) {
-          const json = await contentRes.json();
-          setContent((prev) => ({ ...prev, ...json }));
-        }
-
-        if (projectsRes.ok) {
-          const projectData = (await projectsRes.json()) as ProjectData[];
-          setProjects([...projectData].sort(sortProjectsByDate));
-        }
-
+        setContent(contentFile.data as ContentData);
+        setContentVersion(contentFile.version);
+        setProjects([...(projectsFile.data as ProjectData[])].sort(sortProjectsByDate));
+        setProjectsVersion(projectsFile.version);
+        setLoaded(true);
         setStatus("Admin data loaded. Edit the fields and save your changes.");
       } catch (error) {
-        setStatus("Failed to load admin data. Please refresh the page.");
+        setStatus(errorMessage(error, "Failed to load admin data. Please refresh the page."));
       }
     };
 
     load();
   }, []);
 
-  const saveContent = async () => {
-    setStatus("Saving content...");
+  const save = async (
+    url: string,
+    data: unknown,
+    version: string | null,
+    setVersion: (version: string | null) => void,
+    report: (message: string) => void,
+  ) => {
+    setSaving(true);
+    report("Saving...");
     try {
-      await fetch("/api/content", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(content),
-      });
-      setStatus("Content saved successfully.");
-    } catch {
-      setStatus("Saving content failed. Please try again.");
+      const result = await callApi(url, { data, version });
+      setVersion(result.version);
+      report(result.published ? "Saved. The live site updates in a few minutes." : "Saved to the content files.");
+    } catch (error) {
+      report(errorMessage(error, "Saving failed. Your changes were not saved."));
     }
+    setSaving(false);
   };
 
-  const saveProjects = async () => {
-    setProjectStatus("Saving projects...");
-    try {
-      await fetch("/api/projects", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(projects),
-      });
-      setProjectStatus("Projects saved successfully.");
-    } catch {
-      setProjectStatus("Saving projects failed. Please try again.");
-    }
+  const saveContent = () => save("/api/content", content, contentVersion, setContentVersion, setStatus);
+
+  const saveProjects = () => {
+    const cleaned = projects.map((project) => ({
+      ...project,
+      objectives: project.objectives?.map((item) => item.trim()).filter(Boolean),
+    }));
+    return save("/api/projects", cleaned, projectsVersion, setProjectsVersion, setProjectStatus);
   };
 
-  const sortProjectsByDate = (a: ProjectData, b: ProjectData) => {
-    const yearA = Number(a.year) || 0;
-    const yearB = Number(b.year) || 0;
-    if (yearA !== yearB) return yearB - yearA;
-    return Number(b.id) - Number(a.id);
+  const logOut = async () => {
+    await fetch("/api/admin/logout", { method: "POST" });
+    window.location.assign("/admin");
   };
 
   const updateProject = (index: number, updated: Partial<ProjectData>) => {
     setProjects((current) =>
-      current.map((project, idx) => (idx === index ? { ...project, ...updated } : project)).sort(sortProjectsByDate),
+      current.map((project, idx) => (idx === index ? { ...project, ...updated } : project)),
     );
   };
 
@@ -184,6 +206,13 @@ export default function ContentEditorPage() {
             >
               Back to site
             </Link>
+            <button
+              type="button"
+              onClick={logOut}
+              className="inline-flex items-center justify-center rounded-full border border-slate-700 bg-slate-950 px-4 py-2 text-sm font-medium text-slate-100 transition hover:bg-slate-800"
+            >
+              Log out
+            </button>
           </div>
 
           <div className="grid gap-6 xl:grid-cols-[1.25fr_0.75fr]">
@@ -196,6 +225,7 @@ export default function ContentEditorPage() {
                   </div>
                   <button
                     onClick={saveContent}
+                    disabled={!loaded || saving}
                     className="rounded-full bg-cyan-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-cyan-500"
                   >
                     Save content
@@ -331,6 +361,7 @@ export default function ContentEditorPage() {
                           </div>
                           <button
                             onClick={saveProjects}
+                            disabled={!loaded || saving}
                             className="rounded-full bg-cyan-600 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-500"
                           >
                             Save projects
@@ -457,10 +488,7 @@ export default function ContentEditorPage() {
                               value={projectObjectives}
                               onChange={(e) =>
                                 updateProject(selectedProjectIndex, {
-                                  objectives: e.target.value
-                                    .split("\n")
-                                    .map((item) => item.trim())
-                                    .filter(Boolean),
+                                  objectives: e.target.value.split("\n"),
                                 })
                               }
                               className="w-full rounded-2xl border border-slate-700 bg-slate-950 px-3 py-3 text-slate-100"
