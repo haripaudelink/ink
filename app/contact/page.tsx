@@ -1,23 +1,11 @@
 'use client';
 
-import { useState } from 'react';
-
 import Header from "../components/Header";
+import { ContactFormSubmit, useContactForm } from "../components/useContactForm";
 import { siteContent } from '@/lib/content';
 
 export default function Contact() {
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log('Form submitted:', formData);
-    setSubmitted(true);
-    setTimeout(() => {
-      setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
-      setSubmitted(false);
-    }, 3000);
-  };
+  const form = useContactForm();
 
   return (
     <main className="bg-white text-slate-950">
@@ -109,84 +97,68 @@ export default function Contact() {
 
           {/* Contact Form */}
           <div className="bg-gradient-to-br from-sky-50 to-blue-50 p-8 rounded-2xl shadow-lg border border-sky-100">
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={form.handleSubmit}>
               <div className="space-y-6">
                 <div>
-                  <label className="block text-sm font-semibold text-sky-900 mb-2">Full Name *</label>
+                  <label htmlFor="contact-name" className="block text-sm font-semibold text-sky-900 mb-2">Full Name *</label>
                   <input
                     type="text"
                     required
                     placeholder="Your name"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    {...form.field("name")}
                     className="w-full p-3 rounded-lg border-2 border-sky-200 focus:border-sky-500 focus:outline-none transition-colors bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-sky-900 mb-2">Email Address *</label>
+                  <label htmlFor="contact-email" className="block text-sm font-semibold text-sky-900 mb-2">Email Address *</label>
                   <input
                     type="email"
                     required
                     placeholder="your@email.com"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    {...form.field("email")}
                     className="w-full p-3 rounded-lg border-2 border-sky-200 focus:border-sky-500 focus:outline-none transition-colors bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-sky-900 mb-2">Phone Number</label>
+                  <label htmlFor="contact-phone" className="block text-sm font-semibold text-sky-900 mb-2">Phone Number</label>
                   <input
                     type="tel"
                     placeholder="+977"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    {...form.field("phone")}
                     className="w-full p-3 rounded-lg border-2 border-sky-200 focus:border-sky-500 focus:outline-none transition-colors bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-sky-900 mb-2">Subject *</label>
+                  <label htmlFor="contact-subject" className="block text-sm font-semibold text-sky-900 mb-2">Subject *</label>
                   <select
                     required
-                    value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                    {...form.field("subject")}
                     className="w-full p-3 rounded-lg border-2 border-sky-200 focus:border-sky-500 focus:outline-none transition-colors bg-white"
                   >
                     <option value="">Select a topic</option>
-                    <option value="water">Water Resources</option>
-                    <option value="roads">Road Infrastructure</option>
-                    <option value="environment">Environmental Assessment</option>
-                    <option value="gis">GIS Solutions</option>
-                    <option value="other">Other Inquiry</option>
+                    <option value="Water Resources">Water Resources</option>
+                    <option value="Road Infrastructure">Road Infrastructure</option>
+                    <option value="Environmental Assessment">Environmental Assessment</option>
+                    <option value="GIS Solutions">GIS Solutions</option>
+                    <option value="Other Inquiry">Other Inquiry</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-sky-900 mb-2">Message *</label>
+                  <label htmlFor="contact-message" className="block text-sm font-semibold text-sky-900 mb-2">Message *</label>
                   <textarea
                     required
                     placeholder="Tell us about your project..."
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    {...form.field("message")}
                     className="w-full p-3 rounded-lg border-2 border-sky-200 focus:border-sky-500 focus:outline-none transition-colors bg-white"
                     rows={5}
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  className="w-full py-3 bg-gradient-to-r from-sky-700 to-cyan-600 text-white rounded-lg font-semibold hover:shadow-lg transition-all transform hover:scale-105"
-                >
-                  {submitted ? '✓ Message Sent!' : 'Send Message'}
-                </button>
-
-                {submitted && (
-                  <div className="p-4 bg-green-100 text-green-800 rounded-lg">
-                    Thank you! We'll get back to you soon.
-                  </div>
-                )}
+                <ContactFormSubmit form={form} />
               </div>
             </form>
           </div>

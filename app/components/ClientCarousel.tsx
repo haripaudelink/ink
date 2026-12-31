@@ -1,5 +1,6 @@
 "use client";
 
+import SiteImage from "./SiteImage";
 import { useEffect, useRef, useState } from "react";
 
 const clients = [
@@ -163,7 +164,7 @@ export default function ClientCarousel() {
             >
               <a href={c.url ?? '#'} target="_blank" rel="noopener noreferrer" className="block">
                 <div className="h-40 w-full flex items-center justify-center overflow-hidden rounded-xl bg-slate-50">
-                  <img
+                  <SiteImage sizes="220px"
                     src={c.logo ?? c.src}
                     alt={c.name}
                     className="max-h-full max-w-full object-contain p-4"

@@ -1,22 +1,17 @@
 ﻿"use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import Header from "./components/Header";
 import ClientCarousel from "./components/ClientCarousel";
 import ProjectsCarousel from "./components/ProjectsCarousel";
+import SiteImage from "./components/SiteImage";
+import { ContactFormSubmit, useContactForm } from "./components/useContactForm";
 import TeamCarousel from "./components/TeamCarousel";
 import Link from 'next/link';
 import { allProjects } from '@/lib/projects-json';
 import { siteContent, type TeamMember, type StatItem, type ServiceItem } from '@/lib/content';
 
 type ProjectItem = { slug: string; title: string; category: string; location: string; duration: string; budget: string; image: string; description: string; icon: string };
-type ContactFormData = { name: string; email: string; message: string };
-
-type ContactSectionProps = {
-  formData: ContactFormData;
-  setFormData: React.Dispatch<React.SetStateAction<ContactFormData>>;
-  handleSubmit: (e: FormEvent) => void;
-};
 
 type ContactInfoCardProps = {
   icon: string;
@@ -89,7 +84,7 @@ function SiteHeader() {
 function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-sky-100 to-blue-100 py-28 text-slate-900">
-      <div className="absolute inset-0 bg-[url('/photos/46a.jpg')] bg-cover bg-center opacity-30" />
+      <SiteImage src="/photos/46a.jpg" alt="" sizes="100vw" className="absolute inset-0 h-full w-full object-cover opacity-30" />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-sky-50/20 to-sky-100/30 mix-blend-multiply" />
       <div className="absolute -left-24 top-16 h-64 w-64 rounded-full bg-orange-500/10 blur-3xl" />
       <div className="absolute right-20 bottom-16 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl" />
@@ -151,7 +146,7 @@ function HeroSection() {
 
           <div className="rounded-[2rem] border border-slate-600/20 bg-red-100 p-6 shadow-2xl shadow-slate-950/20">
             <div className="overflow-hidden rounded-[1.75rem] border border-slate-200 shadow-xl shadow-slate-950/20">
-              <img
+              <SiteImage sizes="(min-width: 1024px) 40vw, 100vw" preload
                 src="/photos/top.jpg"
                 alt="Construction site"
                 className="h-[620px] w-full object-cover"
@@ -197,7 +192,7 @@ function AboutSection() {
         </div>
         <div className="space-y-6">
           <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-xl">
-            <img
+            <SiteImage sizes="(min-width: 1024px) 40vw, 100vw"
               src="/photos/Water resources.jpeg"
               alt="Water resources engineering project"
               className="h-80 w-full object-cover"
@@ -317,7 +312,7 @@ function FeaturedProjectSection({ featuredProject, sliderProjects }: { featuredP
                 </p>
               </div>
               <div className="overflow-hidden rounded-[1.75rem] border border-slate-800 bg-slate-900 shadow-xl shadow-slate-950/20">
-                <img
+                <SiteImage sizes="(min-width: 1280px) 1200px, 100vw"
                   src={featuredProject.image}
                   alt={featuredProject.title}
                   className="h-[320px] w-full object-cover"
@@ -396,7 +391,9 @@ function ContactInfoCard({ icon, title, children }: ContactInfoCardProps) {
   );
 }
 
-function ContactSection({ formData, setFormData, handleSubmit }: ContactSectionProps) {
+function ContactSection() {
+  const form = useContactForm();
+
   return (
     <section id="contact" className="bg-white text-slate-900 py-24 rounded-[2rem] shadow-2xl mx-auto max-w-7xl my-12">
       <div className="mx-auto px-6">
@@ -427,27 +424,25 @@ function ContactSection({ formData, setFormData, handleSubmit }: ContactSectionP
             </ContactInfoCard>
           </div>
 
-          <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl shadow-xl">
+          <form onSubmit={form.handleSubmit} className="bg-white p-8 rounded-2xl shadow-xl">
             <div className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold text-slate-700 mb-2">Full Name *</label>
+                  <label htmlFor="contact-name" className="block text-sm font-semibold text-slate-700 mb-2">Full Name *</label>
                   <input
                     type="text"
                     placeholder="Nirjal Dhaubanjar"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    {...form.field("name")}
                     className="w-full p-3 rounded-lg border border-slate-200 focus:border-sky-500 focus:outline-none transition-colors"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-slate-700 mb-2">Email Address *</label>
+                  <label htmlFor="contact-email" className="block text-sm font-semibold text-slate-700 mb-2">Email Address *</label>
                   <input
                     type="email"
                     placeholder="nirjal@example.com"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    {...form.field("email")}
                     className="w-full p-3 rounded-lg border border-slate-200 focus:border-sky-500 focus:outline-none transition-colors"
                     required
                   />
@@ -456,17 +451,18 @@ function ContactSection({ formData, setFormData, handleSubmit }: ContactSectionP
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold text-slate-700 mb-2">Phone Number</label>
+                  <label htmlFor="contact-phone" className="block text-sm font-semibold text-slate-700 mb-2">Phone Number</label>
                   <input
                     type="tel"
                     placeholder="+977-123-4567"
+                    {...form.field("phone")}
                     className="w-full p-3 rounded-lg border border-slate-200 focus:border-sky-500 focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-slate-700 mb-2">Service Required *</label>
-                  <select className="w-full p-3 rounded-lg border border-slate-200 focus:border-sky-500 focus:outline-none transition-colors">
-                    <option>Select a service</option>
+                  <label htmlFor="contact-subject" className="block text-sm font-semibold text-slate-700 mb-2">Service Required *</label>
+                  <select required {...form.field("subject")} className="w-full p-3 rounded-lg border border-slate-200 focus:border-sky-500 focus:outline-none transition-colors">
+                    <option value="">Select a service</option>
                     <option>Water Resources Management</option>
                     <option>Road Infrastructure</option>
                     <option>Environmental Impact Assessment</option>
@@ -478,23 +474,17 @@ function ContactSection({ formData, setFormData, handleSubmit }: ContactSectionP
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2">Project Details *</label>
+                <label htmlFor="contact-message" className="block text-sm font-semibold text-slate-700 mb-2">Project Details *</label>
                 <textarea
                   placeholder="Tell us about your project..."
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  {...form.field("message")}
                   className="w-full p-3 rounded-lg border border-slate-200 focus:border-sky-500 focus:outline-none transition-colors"
                   rows={5}
                   required
                 />
               </div>
 
-              <button
-                type="submit"
-                className="w-full py-3 bg-gradient-to-r from-sky-600 to-cyan-600 text-white rounded-lg font-semibold hover:shadow-lg transition-all transform hover:scale-105"
-              >
-                Send Message
-              </button>
+              <ContactFormSubmit form={form} />
             </div>
           </form>
         </div>
@@ -515,15 +505,8 @@ function ContactSection({ formData, setFormData, handleSubmit }: ContactSectionP
 }
 
 export default function Home() {
-  const [formData, setFormData] = useState<ContactFormData>({ name: "", email: "", message: "" });
   const featuredProject = featuredProjects[0];
   const featuredSliderProjects = featuredProjects.slice(1);
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    console.log("Form submitted:", formData);
-    setFormData({ name: "", email: "", message: "" });
-  };
 
   return (
     <main className="bg-white text-slate-900" id="top">
@@ -535,7 +518,7 @@ export default function Home() {
       <FeaturedProjectSection featuredProject={featuredProject} sliderProjects={featuredSliderProjects} />
       <ClientsSection />
       <TeamSection />
-      <ContactSection formData={formData} setFormData={setFormData} handleSubmit={handleSubmit} />
+      <ContactSection />
     </main>
   );
 }

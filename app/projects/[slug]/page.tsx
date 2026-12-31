@@ -1,3 +1,4 @@
+import SiteImage from "../../components/SiteImage";
 import Link from 'next/link';
 import Header from '../../components/Header';
 import { getProjectBySlug } from '@/lib/projects-json';
@@ -48,23 +49,23 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         {/* Key Information Grid */}
         {(project.client || project.location || project.duration) && (
-          <div className="grid grid-cols-3 gap-4 md:gap-6 mb-12 p-6 bg-slate-50 rounded-lg border border-slate-200">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 mb-12 p-6 bg-slate-50 rounded-lg border border-slate-200">
             {project.client && (
               <div>
                 <p className="text-xs text-slate-500 font-bold uppercase tracking-wide">Client</p>
-                <p className="text-slate-900 font-semibold mt-1">{project.client}</p>
+                <p className="text-slate-900 font-semibold mt-1 break-words">{project.client}</p>
               </div>
             )}
             {project.location && (
               <div>
                 <p className="text-xs text-slate-500 font-bold uppercase tracking-wide">Location</p>
-                <p className="text-slate-900 font-semibold mt-1">{project.location}</p>
+                <p className="text-slate-900 font-semibold mt-1 break-words">{project.location}</p>
               </div>
             )}
             {project.duration && (
               <div>
                 <p className="text-xs text-slate-500 font-bold uppercase tracking-wide">Duration</p>
-                <p className="text-slate-900 font-semibold mt-1">{project.duration}</p>
+                <p className="text-slate-900 font-semibold mt-1 break-words">{project.duration}</p>
               </div>
             )}
           </div>
@@ -73,7 +74,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {/* Images Section - 2 Images */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           <div className="rounded-lg overflow-hidden shadow-md">
-            <img 
+            <SiteImage sizes="(min-width: 768px) 480px, 100vw" 
               src={project.image} 
               alt={`${project.title} - Image 1`} 
               className="w-full h-80 object-cover hover:scale-105 transition-transform duration-300"
@@ -81,7 +82,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
           {project.secondImage && (
             <div className="rounded-lg overflow-hidden shadow-md">
-              <img 
+              <SiteImage sizes="(min-width: 768px) 480px, 100vw" 
                 src={project.secondImage} 
                 alt={`${project.title} - Image 2`} 
                 className="w-full h-80 object-cover hover:scale-105 transition-transform duration-300"

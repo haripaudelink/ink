@@ -1,17 +1,12 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { ADMIN_COOKIE, isValidAdminSession } from '@/lib/admin-auth';
 
-const protectedPaths = ['/content-editor'];
-
+// Sends signed-out visitors to the login page. The API routes check the session themselves.
 export function proxy(request: NextRequest) {
-  const isProtected = protectedPaths.some((path) => request.nextUrl.pathname === path);
-  const isAuthenticated = request.cookies.get('ink-admin-auth')?.value === 'true';
-
-  if (isProtected && !isAuthenticated) {
-    const loginUrl = new URL('/admin', request.url);
-    return NextResponse.redirect(loginUrl);
+  if (!isValidAdminSession(request.cookies.get(ADMIN_COOKIE)?.value)) {
+    return NextResponse.redirect(new URL('/admin', request.url));
   }
-
   return NextResponse.next();
 }
 

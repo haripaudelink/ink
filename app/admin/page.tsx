@@ -1,39 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-
-const ADMIN_PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || "inkconsult2026";
+import { useState } from "react";
 
 export default function AdminPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [ready, setReady] = useState(false);
-  const router = useRouter();
+  const [submitting, setSubmitting] = useState(false);
 
-  useEffect(() => {
-    const session = document.cookie
-      .split('; ')
-      .find((row) => row.startsWith('ink-admin-auth='));
-
-    if (session?.split('=')[1] === 'true') {
-      router.replace('/content-editor');
-      return;
-    }
-    setReady(true);
-  }, [router]);
-
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (password === ADMIN_PASSWORD) {
-      document.cookie = 'ink-admin-auth=true; path=/; max-age=3600; SameSite=Lax';
-      router.replace('/content-editor');
-      return;
+    setSubmitting(true);
+    setError("");
+    try {
+      const response = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      if (response.ok) {
+        window.location.assign("/content-editor");
+        return;
+      }
+      const body = await response.json().catch(() => null);
+      setError(body?.error ?? "Login failed. Please try again.");
+    } catch {
+      setError("Login failed. Please try again.");
     }
-    setError("Incorrect password. Please try again.");
+    setSubmitting(false);
   };
-
-  if (!ready) return null;
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-950 px-6 py-12 text-slate-100">
@@ -47,6 +41,7 @@ export default function AdminPage() {
             <span className="mb-2 block text-slate-300">Password</span>
             <input
               type="password"
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2"
@@ -56,7 +51,7 @@ export default function AdminPage() {
 
           {error ? <p className="text-sm text-rose-400">{error}</p> : null}
 
-          <button type="submit" className="w-full rounded-full bg-cyan-600 px-4 py-2 font-semibold text-white hover:bg-cyan-500">
+          <button type="submit" disabled={submitting} className="disabled:opacity-60 w-full rounded-full bg-cyan-600 px-4 py-2 font-semibold text-white hover:bg-cyan-500">
             Continue
           </button>
         </form>

@@ -1,3 +1,4 @@
+import SiteImage from "../components/SiteImage";
 import Header from "../components/Header";
 
 export default function AboutPage() {
@@ -49,7 +50,7 @@ export default function AboutPage() {
 
           <div className="space-y-8 lg:sticky lg:top-24">
             <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-2xl">
-              <img
+              <SiteImage sizes="(min-width: 1024px) 40vw, 100vw"
                 src="/photos/Water resources.jpeg"
                 alt="Engineering project image for INK Consult"
                 className="h-96 w-full object-cover"
